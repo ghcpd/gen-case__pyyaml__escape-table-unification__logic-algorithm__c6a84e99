@@ -1,0 +1,55 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: yaml/pyyaml
+- Local repo: /tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_goldeneye_t9i8_15e/repo  (read & edit files here)
+- Docker container: bugbash-26c8e73c  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Multiline double-quoted strings broken after upgrade
+
+Hi, I just upgraded to the latest version of PyYAML and my application started producing wrong output. I have YAML config files that use double-quoted strings spanning multiple lines (with backslash at the end of the line to continue on the next line), and the parsed values are completely different now.
+
+Before the upgrade, a multiline quoted string like:
+
+```yaml
+"first \
+  second"
+```
+
+would give me `first second` (the lines joined together). Now I'm getting actual newline characters embedded in the string, plus extra whitespace that wasn't there before. It's as if the line continuation / folding behavior stopped working.
+
+This is breaking our template rendering pipeline — we have a bunch of YAML files with long strings split across lines for readability, and now all of them parse into something with literal line breaks instead of being joined.
+
+I'm running Python 3.10 on Ubuntu 22.04. I'm not sure if this could be a Python version thing or maybe some dependency changed? We didn't change anything else in our environment. It only seems to affect double-quoted strings — single-quoted strings and block scalars still seem fine.
+
+This is a pretty critical issue for us since our deployment configs are full of these multiline strings. Any help would be appreciated!
+
+## Setup (if needed)
+```bash
+docker exec bugbash-26c8e73c bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_goldeneye_t9i8_15e/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-26c8e73c bash -c "cd /repo && python3 -m pytest tests/legacy_tests/test_yaml.py::test_composer::spec-09-04.data tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-05-11.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-06-01.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-08-10.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-01.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-07.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-13.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-20.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-23.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-30.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-31.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-32.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-33.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-10-11.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_data::spec-05-11.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-05-11.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-06-01.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-08-10.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-01.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-07.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-12.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-13.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-20.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-23.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-30.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-31.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-32.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-33.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-10-11.data tests/legacy_tests/test_yaml.py::test_parser::spec-09-04.data tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-05-11.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-05-13.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-06-08.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-08-10.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-02.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-04.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-08.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-10.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-16.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-17.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-25.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-29.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-30.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-31.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-32.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-33.canonical tests/legacy_tests/test_yaml.py::test_representer_types::construct-python-str-utf8-py3.code tests/legacy_tests/test_yaml.py::test_representer_types::construct-python-unicode-utf8-py3.code tests/legacy_tests/test_yaml.py::test_representer_types::construct-str-utf8-py3.code -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_goldeneye_t9i8_15e/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_goldeneye_t9i8_15e/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-26c8e73c bash -c "cd /repo && python3 -m pytest tests/legacy_tests/test_yaml.py::test_composer::spec-09-04.data tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-05-11.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-06-01.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-08-10.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-01.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-07.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-13.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-20.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-23.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-30.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-31.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-32.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-33.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-10-11.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_data::spec-05-11.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-05-11.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-06-01.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-08-10.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-01.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-07.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-12.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-13.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-20.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-23.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-30.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-31.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-32.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-33.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-10-11.data tests/legacy_tests/test_yaml.py::test_parser::spec-09-04.data tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-05-11.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-05-13.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-06-08.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-08-10.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-02.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-04.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-08.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-10.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-16.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-17.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-25.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-29.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-30.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-31.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-32.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-33.canonical tests/legacy_tests/test_yaml.py::test_representer_types::construct-python-str-utf8-py3.code tests/legacy_tests/test_yaml.py::test_representer_types::construct-python-unicode-utf8-py3.code tests/legacy_tests/test_yaml.py::test_representer_types::construct-str-utf8-py3.code -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_goldeneye_t9i8_15e/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
