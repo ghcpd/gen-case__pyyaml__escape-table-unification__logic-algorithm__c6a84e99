@@ -49,7 +49,6 @@ YAML_ESCAPE_REPLACEMENTS = {
     't':    '\x09',     # \t  → tab           (U+0009)
     '\t':   '\x09',     # \<TAB> → tab        (U+0009)
     'n':    '\x0A',     # \n  → line feed     (U+000A)
-    '\n':   '\x0A',     # \<LF> → line feed   (U+000A)  [literal newline key]
     'v':    '\x0B',     # \v  → vertical tab  (U+000B)
     'f':    '\x0C',     # \f  → form feed     (U+000C)
     'r':    '\x0D',     # \r  → carriage ret  (U+000D)
