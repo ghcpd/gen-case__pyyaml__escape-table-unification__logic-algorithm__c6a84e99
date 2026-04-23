@@ -1,0 +1,1721 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `95f86430-f379-4c27-85fe-42edb4f0d93a`  
+> - **Started:** 4/23/2026, 2:00:47 AM  
+> - **Duration:** 1m 35s  
+> - **Exported:** 4/23/2026, 2:02:22 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_2143986f.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 5s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_2143986f.txt.**
+
+/tmp/prompt_2143986f.txt
+
+<details>
+<summary>56 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: yaml/pyyaml
+7. - Local repo: /tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo  (read & edit files here)
+8. - Docker container: bugbash-ce402cd1  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Multiline double-quoted strings broken after upgrade
+12. 
+13. Hi, I just upgraded to the latest version of PyYAML and my application started producing wrong output. I have YAML config files that use double-quoted strings spanning multiple lines (with backslash at the end of the line to continue on the next line), and the parsed values are completely different now.
+14. 
+15. Before the upgrade, a multiline quoted string like:
+16. 
+17. ```yaml
+18. "first \
+19.   second"
+20. ```
+21. 
+22. would give me `first second` (the lines joined together). Now I'm getting actual newline characters embedded in the string, plus extra whitespace that wasn't there before. It's as if the line continuation / folding behavior stopped working.
+23. 
+24. This is breaking our template rendering pipeline — we have a bunch of YAML files with long strings split across lines for readability, and now all of them parse into something with literal line breaks instead of being joined.
+25. 
+26. I'm running Python 3.10 on Ubuntu 22.04. I'm not sure if this could be a Python version thing or maybe some dependency changed? We didn't change anything else in our environment. It only seems to affect double-quoted strings — single-quoted strings and block scalars still seem fine.
+27. 
+28. This is a pretty critical issue for us since our deployment configs are full of these multiline strings. Any help would be appreciated!
+29. 
+30. ## Setup (if needed)
+31. ```bash
+32. docker exec bugbash-ce402cd1 bash -c "cd /repo && pip install -e ."
+33. ```
+34. 
+35. ## Testing
+36. Files are bind-mounted — edits in /tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo are immediately visible
+37. in the container. No sync step is needed.
+38. ```bash
+39. docker exec bugbash-ce402cd1 bash -c "cd /repo && python3 -m pytest tests/legacy_tests/test_yaml.py::test_composer::spec-09-04.data tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-05-11.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-06-01.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-08-10.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-01.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-07.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-13.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-20.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-23.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-30.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-31.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-32.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-33.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-10-11.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_data::spec-05-11.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-05-11.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-06-01.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-08-10.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-01.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-07.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-12.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-13.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-20.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-23.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-30.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-31.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-32.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-33.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-10-11.data tests/legacy_tests/test_yaml.py::test_parser::spec-09-04.data tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-05-11.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-05-13.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-06-08.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-08-10.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-02.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-04.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-08.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-10.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-16.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-17.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-25.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-29.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-30.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-31.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-32.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-33.canonical tests/legacy_tests/test_yaml.py::test_representer_types::construct-python-str-utf8-py3.code tests/legacy_tests/test_yaml.py::test_representer_types::construct-python-unicode-utf8-py3.code tests/legacy_tests/test_yaml.py::test_representer_types::construct-str-utf8-py3.code -xvs"
+40. ```
+41. 
+42. ## Workflow
+43. 1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo.
+44.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+45. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+46. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo.
+47. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+48.    docker exec bugbash-ce402cd1 bash -c "cd /repo && python3 -m pytest tests/legacy_tests/test_yaml.py::test_composer::spec-09-04.data tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-05-11.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-06-01.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-08-10.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-01.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-07.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-13.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-20.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-23.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-30.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-31.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-32.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-33.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-10-11.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_data::spec-05-11.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-05-11.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-06-01.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-08-10.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-01.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-07.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-12.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-13.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-20.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-23.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-30.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-31.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-32.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-33.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-10-11.data tests/legacy_tests/test_yaml.py::test_parser::spec-09-04.data tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-05-11.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-05-13.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-06-08.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-08-10.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-02.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-04.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-08.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-10.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-16.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-17.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-25.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-29.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-30.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-31.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-32.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-33.canonical tests/legacy_tests/test_yaml.py::test_representer_types::construct-python-str-utf8-py3.code tests/legacy_tests/test_yaml.py::test_representer_types::construct-python-unicode-utf8-py3.code tests/legacy_tests/test_yaml.py::test_representer_types::construct-str-utf8-py3.code -xvs"
+49. 5. **Iterate** until all tests pass.
+50. 6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo && git diff` to output the final patch.
+51. 
+52. IMPORTANT:
+53. - Only modify files necessary to fix the bug.
+54. - Do NOT refactor or change unrelated code.
+55. - Ensure ALL existing tests still pass.
+56.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 13s</sub>
+
+### 💬 Copilot
+
+I’ve got the bug report and I’m narrowing it to quoted-scalar scanning, where line folding and backslash continuations are usually handled. Next I’m checking the pure-Python implementation and any mirrored copy so the fix stays consistent.
+
+---
+
+<sub>⏱️ 13s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "scan_flow_scalar|double-quoted|quoted scalar|scan_flow_scalar_spaces|scan_flow_scalar_breaks|ESCAPE|ESCAPE_REPLACEMENTS",
+  "path": "/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo",
+  "output_mode": "content",
+  "glob": "{yaml,lib/yaml}/**/*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>35 lines</summary>
+
+```
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/emitter.py:13:from .scanner import YAML_ESCAPE_REPLACEMENTS
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/emitter.py:33:        # characters that *must* be escaped in double-quoted output.
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/emitter.py:786:        # allowed for double quoted scalars.
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/emitter.py:936:    ESCAPE_REPLACEMENTS = _build_emitter_escape_map(YAML_ESCAPE_REPLACEMENTS)
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/emitter.py:958:                    if ch in self.ESCAPE_REPLACEMENTS:
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/emitter.py:959:                        data = '\\'+self.ESCAPE_REPLACEMENTS[ch]
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/scanner.py:28:    'YAML_ESCAPE_REPLACEMENTS', 'YAML_ESCAPE_CODES', 'INITIAL_FLOW_LEVEL',
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/scanner.py:30:    'YAML_ESCAPE_PATTERN', 'YAML_ESCAPE_UNICODE_PATTERN']
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/scanner.py:45:YAML_ESCAPE_REPLACEMENTS = {
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/scanner.py:69:YAML_ESCAPE_CODES = {
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/scanner.py:136:YAML_ESCAPE_PATTERN = _build_escape_regex(YAML_ESCAPE_REPLACEMENTS)
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/scanner.py:137:YAML_ESCAPE_UNICODE_PATTERN = _build_unicode_escape_regex(YAML_ESCAPE_CODES)
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/scanner.py:353:        # Is it a single quoted scalar?
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/scanner.py:357:        # Is it a double quoted scalar?
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/scanner.py:774:        self.tokens.append(self.scan_flow_scalar(style))
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/scanner.py:1242:    def scan_flow_scalar(self, style):
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/scanner.py:1244:        # Note that we loose indentation rules for quoted scalars. Quoted
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/scanner.py:1257:        chunks.extend(self.scan_flow_scalar_non_spaces(double, start_mark))
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/scanner.py:1259:            chunks.extend(self.scan_flow_scalar_spaces(double, start_mark))
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/scanner.py:1260:            chunks.extend(self.scan_flow_scalar_non_spaces(double, start_mark))
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/scanner.py:1267:    ESCAPE_REPLACEMENTS = YAML_ESCAPE_REPLACEMENTS
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/scanner.py:1268:    ESCAPE_CODES = YAML_ESCAPE_CODES
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/scanner.py:1270:    def scan_flow_scalar_non_spaces(self, double, start_mark):
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/scanner.py:1290:                if ch in self.ESCAPE_REPLACEMENTS:
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/scanner.py:1291:                    chunks.append(self.ESCAPE_REPLACEMENTS[ch])
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/scanner.py:1293:                elif ch in self.ESCAPE_CODES:
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/scanner.py:1294:                    length = self.ESCAPE_CODES[ch]
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/scanner.py:1298:                            raise ScannerError("while scanning a double-quoted scalar", start_mark,
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/scanner.py:1306:                    chunks.extend(self.scan_flow_scalar_breaks(double, start_mark))
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/scanner.py:1308:                    raise ScannerError("while scanning a double-quoted scalar", start_mark,
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/scanner.py:1313:    def scan_flow_scalar_spaces(self, double, start_mark):
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/scanner.py:1323:            raise ScannerError("while scanning a quoted scalar", start_mark,
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/scanner.py:1327:            breaks = self.scan_flow_scalar_breaks(double, start_mark)
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/scanner.py:1337:    def scan_flow_scalar_breaks(self, double, start_mark):
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/scanner.py:1346:                raise ScannerError("while scanning a quoted scalar", start_mark,
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 13s</sub>
+
+### ✅ `glob`
+
+**/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo**
+
+"{yaml,lib/yaml}/**/*.py" in /tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo
+
+<details>
+<summary>17 matches</summary>
+
+```
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/constructor.py
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/error.py
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/reader.py
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/dumper.py
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/composer.py
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/emitter.py
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/scanner.py
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/events.py
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/representer.py
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/__init__.py
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/cyaml.py
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/serializer.py
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/resolver.py
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/parser.py
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/nodes.py
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/tokens.py
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/loader.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 13s</sub>
+
+### ✅ `bash`
+
+**Check worktree status**
+
+$ cd /tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo && git --no-pager status --short
+
+```
+?? final_prompt.txt
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### 💬 Copilot
+
+I found the hot path in `lib/yaml/scanner.py`. The regression likely sits in the shared escape/folding logic added for quoted scalars, so I’m reading that section closely before touching anything.
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/scanner.py.**
+
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/scanner.py (lines 1240-1365)
+
+<details>
+<summary>126 lines</summary>
+
+```
+1240.         return chunks, end_mark
+1241. 
+1242.     def scan_flow_scalar(self, style):
+1243.         # See the specification for details.
+1244.         # Note that we loose indentation rules for quoted scalars. Quoted
+1245.         # scalars don't need to adhere indentation because " and ' clearly
+1246.         # mark the beginning and the end of them. Therefore we are less
+1247.         # restrictive then the specification requires. We only need to check
+1248.         # that document separators are not included in scalars.
+1249.         if style == '"':
+1250.             double = True
+1251.         else:
+1252.             double = False
+1253.         chunks = []
+1254.         start_mark = self.get_mark()
+1255.         quote = self.peek()
+1256.         self.forward()
+1257.         chunks.extend(self.scan_flow_scalar_non_spaces(double, start_mark))
+1258.         while self.peek() != quote:
+1259.             chunks.extend(self.scan_flow_scalar_spaces(double, start_mark))
+1260.             chunks.extend(self.scan_flow_scalar_non_spaces(double, start_mark))
+1261.         self.forward()
+1262.         end_mark = self.get_mark()
+1263.         return ScalarToken(''.join(chunks), False, start_mark, end_mark,
+1264.                 style)
+1265. 
+1266.     # Use module-level escape definitions for consistency with other modules.
+1267.     ESCAPE_REPLACEMENTS = YAML_ESCAPE_REPLACEMENTS
+1268.     ESCAPE_CODES = YAML_ESCAPE_CODES
+1269. 
+1270.     def scan_flow_scalar_non_spaces(self, double, start_mark):
+1271.         # See the specification for details.
+1272.         chunks = []
+1273.         while True:
+1274.             length = 0
+1275.             while self.peek(length) not in '\'\"\\\0 \t\r\n\x85\u2028\u2029':
+1276.                 length += 1
+1277.             if length:
+1278.                 chunks.append(self.prefix(length))
+1279.                 self.forward(length)
+1280.             ch = self.peek()
+1281.             if not double and ch == '\'' and self.peek(1) == '\'':
+1282.                 chunks.append('\'')
+1283.                 self.forward(2)
+1284.             elif (double and ch == '\'') or (not double and ch in '\"\\'):
+1285.                 chunks.append(ch)
+1286.                 self.forward()
+1287.             elif double and ch == '\\':
+1288.                 self.forward()
+1289.                 ch = self.peek()
+1290.                 if ch in self.ESCAPE_REPLACEMENTS:
+1291.                     chunks.append(self.ESCAPE_REPLACEMENTS[ch])
+1292.                     self.forward()
+1293.                 elif ch in self.ESCAPE_CODES:
+1294.                     length = self.ESCAPE_CODES[ch]
+1295.                     self.forward()
+1296.                     for k in range(length):
+1297.                         if self.peek(k) not in '0123456789ABCDEFabcdef':
+1298.                             raise ScannerError("while scanning a double-quoted scalar", start_mark,
+1299.                                     "expected escape sequence of %d hexadecimal numbers, but found %r" %
+1300.                                         (length, self.peek(k)), self.get_mark())
+1301.                     code = int(self.prefix(length), 16)
+1302.                     chunks.append(chr(code))
+1303.                     self.forward(length)
+1304.                 elif ch in '\r\n\x85\u2028\u2029':
+1305.                     self.scan_line_break()
+1306.                     chunks.extend(self.scan_flow_scalar_breaks(double, start_mark))
+1307.                 else:
+1308.                     raise ScannerError("while scanning a double-quoted scalar", start_mark,
+1309.                             "found unknown escape character %r" % ch, self.get_mark())
+1310.             else:
+1311.                 return chunks
+1312. 
+1313.     def scan_flow_scalar_spaces(self, double, start_mark):
+1314.         # See the specification for details.
+1315.         chunks = []
+1316.         length = 0
+1317.         while self.peek(length) in ' \t':
+1318.             length += 1
+1319.         whitespaces = self.prefix(length)
+1320.         self.forward(length)
+1321.         ch = self.peek()
+1322.         if ch == '\0':
+1323.             raise ScannerError("while scanning a quoted scalar", start_mark,
+1324.                     "found unexpected end of stream", self.get_mark())
+1325.         elif ch in '\r\n\x85\u2028\u2029':
+1326.             line_break = self.scan_line_break()
+1327.             breaks = self.scan_flow_scalar_breaks(double, start_mark)
+1328.             if line_break != '\n':
+1329.                 chunks.append(line_break)
+1330.             elif not breaks:
+1331.                 chunks.append(' ')
+1332.             chunks.extend(breaks)
+1333.         else:
+1334.             chunks.append(whitespaces)
+1335.         return chunks
+1336. 
+1337.     def scan_flow_scalar_breaks(self, double, start_mark):
+1338.         # See the specification for details.
+1339.         chunks = []
+1340.         while True:
+1341.             # Instead of checking indentation, we check for document
+1342.             # separators.
+1343.             prefix = self.prefix(3)
+1344.             if (prefix == '---' or prefix == '...')   \
+1345.                     and self.peek(3) in '\0 \t\r\n\x85\u2028\u2029':
+1346.                 raise ScannerError("while scanning a quoted scalar", start_mark,
+1347.                         "found unexpected document separator", self.get_mark())
+1348.             while self.peek() in ' \t':
+1349.                 self.forward()
+1350.             if self.peek() in '\r\n\x85\u2028\u2029':
+1351.                 chunks.append(self.scan_line_break())
+1352.             else:
+1353.                 return chunks
+1354. 
+1355.     def scan_plain(self):
+1356.         # See the specification for details.
+1357.         # We add an additional restriction for the flow context:
+1358.         #   plain scalars in the flow context cannot contain ',' or '?'.
+1359.         # We also keep track of the `allow_simple_key` flag here.
+1360.         # Indentation rules are loosed for the flow context.
+1361.         chunks = []
+1362.         start_mark = self.get_mark()
+1363.         end_mark = start_mark
+1364.         indent = self.indent+1
+1365.         # We allow zero indentation for scalars, but then we need to check for
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/scanner.py.**
+
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/scanner.py (lines 1-170)
+
+<details>
+<summary>170 lines</summary>
+
+```
+1. 
+2. # Scanner produces tokens of the following types:
+3. # STREAM-START
+4. # STREAM-END
+5. # DIRECTIVE(name, value)
+6. # DOCUMENT-START
+7. # DOCUMENT-END
+8. # BLOCK-SEQUENCE-START
+9. # BLOCK-MAPPING-START
+10. # BLOCK-END
+11. # FLOW-SEQUENCE-START
+12. # FLOW-MAPPING-START
+13. # FLOW-SEQUENCE-END
+14. # FLOW-MAPPING-END
+15. # BLOCK-ENTRY
+16. # FLOW-ENTRY
+17. # KEY
+18. # VALUE
+19. # ALIAS(value)
+20. # ANCHOR(value)
+21. # TAG(value)
+22. # SCALAR(value, plain, style)
+23. #
+24. # Read comments in the Scanner code for more details.
+25. #
+26. 
+27. __all__ = ['Scanner', 'ScannerError',
+28.     'YAML_ESCAPE_REPLACEMENTS', 'YAML_ESCAPE_CODES', 'INITIAL_FLOW_LEVEL',
+29.     '_build_escape_regex', '_build_unicode_escape_regex',
+30.     'YAML_ESCAPE_PATTERN', 'YAML_ESCAPE_UNICODE_PATTERN']
+31. 
+32. from .error import MarkedYAMLError
+33. from .tokens import *
+34. 
+35. # ---------------------------------------------------------------------------
+36. # Module-level YAML escape sequence definitions.
+37. # These are shared across the scanner (for decoding) and can be imported by
+38. # other modules (e.g., the emitter for encoding, or the Pygments lexer for
+39. # syntax highlighting) to ensure consistent escape handling.
+40. # ---------------------------------------------------------------------------
+41. 
+42. # Simple escape sequences: the character after the backslash maps to a
+43. # replacement character.  For example, ``\n`` (backslash followed by 'n')
+44. # maps to the line-feed character U+000A.
+45. YAML_ESCAPE_REPLACEMENTS = {
+46.     '0':    '\0',       # \0  → null          (U+0000)
+47.     'a':    '\x07',     # \a  → bell          (U+0007)
+48.     'b':    '\x08',     # \b  → backspace     (U+0008)
+49.     't':    '\x09',     # \t  → tab           (U+0009)
+50.     '\t':   '\x09',     # \<TAB> → tab        (U+0009)
+51.     'n':    '\x0A',     # \n  → line feed     (U+000A)
+52.     '\n':   '\x0A',     # \<LF> → line feed   (U+000A)  [literal newline key]
+53.     'v':    '\x0B',     # \v  → vertical tab  (U+000B)
+54.     'f':    '\x0C',     # \f  → form feed     (U+000C)
+55.     'r':    '\x0D',     # \r  → carriage ret  (U+000D)
+56.     'e':    '\x1B',     # \e  → escape        (U+001B)
+57.     ' ':    '\x20',     # \   → space         (U+0020)
+58.     '\"':   '\"',       # \"  → double quote  (U+0022)
+59.     '\\':   '\\',       # \\  → backslash     (U+005C)
+60.     '/':    '/',        # \/  → slash         (U+002F)
+61.     'N':    '\x85',     # \N  → next line     (U+0085)
+62.     '_':    '\xA0',     # \_  → no-break sp   (U+00A0)
+63.     'L':    '\u2028',   # \L  → line sep      (U+2028)
+64.     'P':    '\u2029',   # \P  → paragraph sep (U+2029)
+65. }
+66. 
+67. # Unicode escape codes: the prefix character determines how many hexadecimal
+68. # digits follow.  For example, ``\x41`` is 2 hex digits → 'A'.
+69. YAML_ESCAPE_CODES = {
+70.     'x':    2,          # \xHH        (8-bit)
+71.     'u':    4,          # \uHHHH      (16-bit)
+72.     'U':    8,          # \UHHHHHHHH  (32-bit)
+73. }
+74. 
+75. # Initial flow-context nesting level.  Zero means block context.
+76. # When flow_level > 0, indentation-based structure detection is skipped.
+77. INITIAL_FLOW_LEVEL = 0
+78. 
+79. 
+80. # ---------------------------------------------------------------------------
+81. # Escape-sequence regex pattern builders.
+82. #
+83. # These utilities produce regex patterns suitable for use by external tools
+84. # (e.g., the Pygments YAML lexer) that need to recognise escape sequences
+85. # during syntax highlighting.  Having them here, next to the canonical escape
+86. # tables, ensures that all consumers stay in sync automatically.
+87. # ---------------------------------------------------------------------------
+88. 
+89. def _build_escape_regex(escape_map):
+90.     """Build a regex character class for matching YAML simple escape sequences.
+91. 
+92.     Takes a mapping whose *keys* are the valid escape characters and returns
+93.     a regex pattern string that matches a backslash followed by any one of
+94.     those characters.  The pattern is suitable for embedding in a larger regex
+95.     or passing directly to ``re.compile``.
+96.     """
+97.     parts = []
+98.     seen = set()
+99.     for ch in escape_map:
+100.         if ch in seen:
+101.             continue
+102.         seen.add(ch)
+103.         # Escape regex metacharacters that are special inside [...]
+104.         if ch == '\\':
+105.             parts.append('\\\\')
+106.         elif ch == ']':
+107.             parts.append('\\]')
+108.         elif ch == '^':
+109.             parts.append('\\^')
+110.         elif ch == '-':
+111.             parts.append('\\-')
+112.         elif ch == '\t':
+113.             parts.append('\\t')
+114.         elif ch == '\n':
+115.             parts.append('\\n')
+116.         else:
+117.             parts.append(ch)
+118.     return '\\\\[' + ''.join(parts) + ']'
+119. 
+120. 
+121. def _build_unicode_escape_regex(escape_codes):
+122.     """Build a regex for matching YAML unicode escape sequences (\\\\xHH, etc.).
+123. 
+124.     Takes a mapping of prefix-character → number-of-hex-digits and returns a
+125.     regex pattern matching a backslash followed by the prefix and the
+126.     appropriate number of hexadecimal digits.
+127.     """
+128.     alternatives = []
+129.     for prefix, num_digits in sorted(escape_codes.items(), key=lambda x: x[1]):
+130.         alternatives.append('%s[0-9A-Fa-f]{%d}' % (prefix, num_digits))
+131.     return '\\\\(?:' + '|'.join(alternatives) + ')'
+132. 
+133. 
+134. # Pre-built regex patterns for escape sequences.  Importable by external
+135. # tools such as the Pygments YAML lexer.
+136. YAML_ESCAPE_PATTERN = _build_escape_regex(YAML_ESCAPE_REPLACEMENTS)
+137. YAML_ESCAPE_UNICODE_PATTERN = _build_unicode_escape_regex(YAML_ESCAPE_CODES)
+138. 
+139. class ScannerError(MarkedYAMLError):
+140.     pass
+141. 
+142. class SimpleKey:
+143.     # See below simple keys treatment.
+144. 
+145.     def __init__(self, token_number, required, index, line, column, mark):
+146.         self.token_number = token_number
+147.         self.required = required
+148.         self.index = index
+149.         self.line = line
+150.         self.column = column
+151.         self.mark = mark
+152. 
+153. class Scanner:
+154. 
+155.     def __init__(self):
+156.         """Initialize the scanner."""
+157.         # It is assumed that Scanner and Reader will have a common descendant.
+158.         # Reader do the dirty work of checking for BOM and converting the
+159.         # input data to Unicode. It also adds NUL to the end.
+160.         #
+161.         # Reader supports the following methods
+162.         #   self.peek(i=0)       # peek the next i-th character
+163.         #   self.prefix(l=1)     # peek the next l characters
+164.         #   self.forward(l=1)    # read the next l characters and move the pointer.
+165. 
+166.         # Had we reached the end of the stream?
+167.         self.done = False
+168. 
+169.         # The number of unclosed '{' and '['. `flow_level == 0` means block
+170.         # context.  When flow_level > 0, indentation-based structure
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ✅ `bash`
+
+**Reproduce reported scalar parsing bug**
+
+$ docker exec bugbash-ce402cd1 bash -lc 'cd /repo && python3 - <<"PY"
+import yaml
+s='"first \\\n  second"'
+print(repr(yaml.safe_load(s)))
+PY'
+
+```
+File "<stdin>", line 2
+    s=first \\n  second
+                      ^
+SyntaxError: unexpected character after line continuation character
+<exited with exit code 1>
+```
+
+
+---
+
+<sub>⏱️ 28s</sub>
+
+### 💬 Copilot
+
+The likely root cause is visible now: the shared escape table treats a literal newline after `\` as a normal `\n` escape, so the scanner never reaches the line-continuation branch. I’m checking the emitter before changing that table, because the current table is also reused there.
+
+---
+
+<sub>⏱️ 28s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/emitter.py.**
+
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/emitter.py (lines 1-70)
+
+<details>
+<summary>70 lines</summary>
+
+```
+1. 
+2. # Emitter expects events obeying the following grammar:
+3. # stream ::= STREAM-START document* STREAM-END
+4. # document ::= DOCUMENT-START node DOCUMENT-END
+5. # node ::= SCALAR | sequence | mapping
+6. # sequence ::= SEQUENCE-START node* SEQUENCE-END
+7. # mapping ::= MAPPING-START (node node)* MAPPING-END
+8. 
+9. __all__ = ['Emitter', 'EmitterError']
+10. 
+11. from .error import YAMLError
+12. from .events import *
+13. from .scanner import YAML_ESCAPE_REPLACEMENTS
+14. 
+15. 
+16. def _build_emitter_escape_map(forward_map):
+17.     """Build the emitter's reverse escape mapping from the scanner's forward map.
+18. 
+19.     The scanner maps escape-letter → replacement-character (e.g. ``'n' → '\\n'``).
+20.     The emitter needs the reverse: replacement-character → escape-letter
+21.     (e.g. ``'\\n' → 'n'``).
+22. 
+23.     We skip duplicate targets (keeping the first/canonical form, e.g. ``'t'``
+24.     over ``'\\t'`` for the tab character) and identity mappings for characters
+25.     that do not need escaping in output (space, forward-slash).
+26.     """
+27.     reverse = {}
+28.     for escape_char, replacement in forward_map.items():
+29.         # Keep first mapping for each replacement value.
+30.         if replacement in reverse:
+31.             continue
+32.         # Skip identity mappings (char escapes to itself) except for
+33.         # characters that *must* be escaped in double-quoted output.
+34.         if escape_char == replacement and escape_char not in ('"', '\\'):
+35.             continue
+36.         reverse[replacement] = escape_char
+37.     return reverse
+38. 
+39. 
+40. class EmitterError(YAMLError):
+41.     pass
+42. 
+43. class ScalarAnalysis:
+44.     def __init__(self, scalar, empty, multiline,
+45.             allow_flow_plain, allow_block_plain,
+46.             allow_single_quoted, allow_double_quoted,
+47.             allow_block):
+48.         self.scalar = scalar
+49.         self.empty = empty
+50.         self.multiline = multiline
+51.         self.allow_flow_plain = allow_flow_plain
+52.         self.allow_block_plain = allow_block_plain
+53.         self.allow_single_quoted = allow_single_quoted
+54.         self.allow_double_quoted = allow_double_quoted
+55.         self.allow_block = allow_block
+56. 
+57. class Emitter:
+58. 
+59.     DEFAULT_TAG_PREFIXES = {
+60.         '!' : '!',
+61.         'tag:yaml.org,2002:' : '!!',
+62.     }
+63. 
+64.     def __init__(self, stream, canonical=None, indent=None, width=None,
+65.             allow_unicode=None, line_break=None):
+66. 
+67.         # The stream should have the methods `write` and possibly `flush`.
+68.         self.stream = stream
+69. 
+70.         # Encoding can be overridden by STREAM-START.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 28s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/emitter.py.**
+
+/tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/emitter.py (lines 920-970)
+
+<details>
+<summary>51 lines</summary>
+
+```
+920.                         start = end
+921.             if ch == '\'':
+922.                 data = '\'\''
+923.                 self.column += 2
+924.                 if self.encoding:
+925.                     data = data.encode(self.encoding)
+926.                 self.stream.write(data)
+927.                 start = end + 1
+928.             if ch is not None:
+929.                 spaces = (ch == ' ')
+930.                 breaks = (ch in '\n\x85\u2028\u2029')
+931.             end += 1
+932.         self.write_indicator('\'', False)
+933. 
+934.     # Reverse escape mapping derived from the scanner's forward map.
+935.     # This ensures the emitter and scanner stay in sync automatically.
+936.     ESCAPE_REPLACEMENTS = _build_emitter_escape_map(YAML_ESCAPE_REPLACEMENTS)
+937. 
+938.     def write_double_quoted(self, text, split=True):
+939.         self.write_indicator('"', True)
+940.         start = end = 0
+941.         while end <= len(text):
+942.             ch = None
+943.             if end < len(text):
+944.                 ch = text[end]
+945.             if ch is None or ch in '"\\\x85\u2028\u2029\uFEFF' \
+946.                     or not ('\x20' <= ch <= '\x7E'
+947.                         or (self.allow_unicode
+948.                             and ('\xA0' <= ch <= '\uD7FF'
+949.                                 or '\uE000' <= ch <= '\uFFFD'))):
+950.                 if start < end:
+951.                     data = text[start:end]
+952.                     self.column += len(data)
+953.                     if self.encoding:
+954.                         data = data.encode(self.encoding)
+955.                     self.stream.write(data)
+956.                     start = end
+957.                 if ch is not None:
+958.                     if ch in self.ESCAPE_REPLACEMENTS:
+959.                         data = '\\'+self.ESCAPE_REPLACEMENTS[ch]
+960.                     elif ch <= '\xFF':
+961.                         data = '\\x%02X' % ord(ch)
+962.                     elif ch <= '\uFFFF':
+963.                         data = '\\u%04X' % ord(ch)
+964.                     else:
+965.                         data = '\\U%08X' % ord(ch)
+966.                     self.column += len(data)
+967.                     if self.encoding:
+968.                         data = data.encode(self.encoding)
+969.                     self.stream.write(data)
+970.                     start = end+1
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 28s</sub>
+
+### ✅ `bash`
+
+**Reproduce quoted continuation parsing**
+
+$ docker exec bugbash-ce402cd1 bash -lc 'cd /repo && python3 - <<"PY"
+import yaml
+s = "\"first \\\\\n  second\""
+print(repr(s))
+print(repr(yaml.safe_load(s)))
+PY'
+
+```
+'"first \\\\\n  second"'
+'first \\ second'
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 40s</sub>
+
+### 💬 Copilot
+
+The repro inside the container is behaving inconsistently with the bug report, which usually means the container isn’t importing the checkout yet. I’m checking which `yaml` module is actually loaded before patching.
+
+---
+
+<sub>⏱️ 41s</sub>
+
+### ✅ `bash`
+
+**Check imported yaml module path**
+
+$ docker exec bugbash-ce402cd1 bash -lc 'cd /repo && python3 - <<"PY"
+import yaml, inspect
+print(yaml.__file__)
+print(getattr(yaml, "__version__", None))
+PY'
+
+```
+/repo/lib/yaml/__init__.py
+7.0.0.dev0
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 42s</sub>
+
+### ✅ `bash`
+
+**Run one baseline parser test**
+
+$ docker exec bugbash-ce402cd1 bash -lc 'cd /repo && python3 -m pytest tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-04.canonical -xvs'
+
+<details>
+<summary>14 lines</summary>
+
+```
+Output too large to read at once (38.7 KB). Saved to: /tmp/copilot-tool-output-1776909689837-0vtn0q.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.5, pluggy-1.5.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 1 item
+
+tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-04.canonical EVENTS1:
+[StreamStartEvent(),
+ DocumentStartEvent(),
+ ScalarEvent(anchor=None, tag='tag:yaml.org,2002:str', implicit=(False, False), value='first \n  inne
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 44s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/copilot-tool-output-1776909689837-0vtn0q.txt.**
+
+/tmp/copilot-tool-output-1776909689837-0vtn0q.txt (lines 1-120)
+
+<details>
+<summary>120 lines</summary>
+
+```
+1. ============================= test session starts ==============================
+2. platform linux -- Python 3.8.20, pytest-8.3.5, pluggy-1.5.0 -- /usr/local/bin/python3
+3. cachedir: .pytest_cache
+4. rootdir: /repo
+5. configfile: pyproject.toml
+6. collecting ... collected 1 item
+7. 
+8. tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-04.canonical EVENTS1:
+9. [StreamStartEvent(),
+10.  DocumentStartEvent(),
+11.  ScalarEvent(anchor=None, tag='tag:yaml.org,2002:str', implicit=(False, False), value='first \n  inner 1  \n  inner 2 \n  last'),
+12.  DocumentEndEvent(),
+13.  StreamEndEvent()]
+14. EVENTS2:
+15. [StreamStartEvent(),
+16.  DocumentStartEvent(),
+17.  ScalarEvent(anchor=None, tag='tag:yaml.org,2002:str', implicit=(False, False), value='first inner 1  inner 2 last'),
+18.  DocumentEndEvent(),
+19.  StreamEndEvent()]
+20. FAILED
+21. 
+22. =================================== FAILURES ===================================
+23. _________________________________ test session _________________________________
+24. 
+25. cls = <class '_pytest.runner.CallInfo'>
+26. func = <function call_and_report.<locals>.<lambda> at 0x75f178e91310>
+27. when = 'call'
+28. reraise = (<class '_pytest.outcomes.Exit'>, <class 'KeyboardInterrupt'>)
+29. 
+30.     @classmethod
+31.     def from_call(
+32.         cls,
+33.         func: Callable[[], TResult],
+34.         when: Literal["collect", "setup", "call", "teardown"],
+35.         reraise: type[BaseException] | tuple[type[BaseException], ...] | None = None,
+36.     ) -> CallInfo[TResult]:
+37.         """Call func, wrapping the result in a CallInfo.
+38.     
+39.         :param func:
+40.             The function to call. Called without arguments.
+41.         :type func: Callable[[], _pytest.runner.TResult]
+42.         :param when:
+43.             The phase in which the function is called.
+44.         :param reraise:
+45.             Exception or exceptions that shall propagate if raised by the
+46.             function, instead of being wrapped in the CallInfo.
+47.         """
+48.         excinfo = None
+49.         start = timing.time()
+50.         precise_start = timing.perf_counter()
+51.         try:
+52. >           result: TResult | None = func()
+53. 
+54. /usr/local/lib/python3.8/site-packages/_pytest/runner.py:341: 
+55. _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+56. 
+57. >       lambda: runtest_hook(item=item, **kwds), when=when, reraise=reraise
+58.     )
+59. 
+60. /usr/local/lib/python3.8/site-packages/_pytest/runner.py:242: 
+61. _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+62. 
+63. self = <HookCaller 'pytest_runtest_call'>
+64. kwargs = {'item': <PyYAMLItem spec-09-04.canonical>}, firstresult = False
+65. 
+66.     def __call__(self, **kwargs: object) -> Any:
+67.         """Call the hook.
+68.     
+69.         Only accepts keyword arguments, which should match the hook
+70.         specification.
+71.     
+72.         Returns the result(s) of calling all registered plugins, see
+73.         :ref:`calling`.
+74.         """
+75.         assert (
+76.             not self.is_historic()
+77.         ), "Cannot directly call a historic hook - use call_historic instead."
+78.         self._verify_all_args_are_provided(kwargs)
+79.         firstresult = self.spec.opts.get("firstresult", False) if self.spec else False
+80.         # Copy because plugins may register other plugins during iteration (#438).
+81. >       return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+82. 
+83. /usr/local/lib/python3.8/site-packages/pluggy/_hooks.py:513: 
+84. _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+85. 
+86. self = <_pytest.config.PytestPluginManager object at 0x75f17a5f1280>
+87. hook_name = 'pytest_runtest_call'
+88. methods = [<HookImpl plugin_name='runner', plugin=<module '_pytest.runner' from '/usr/local/lib/python3.8/site-packages/_pytest/...', plugin=<module '_pytest.threadexception' from '/usr/local/lib/python3.8/site-packages/_pytest/threadexception.py'>>]
+89. kwargs = {'item': <PyYAMLItem spec-09-04.canonical>}, firstresult = False
+90. 
+91.     def _hookexec(
+92.         self,
+93.         hook_name: str,
+94.         methods: Sequence[HookImpl],
+95.         kwargs: Mapping[str, object],
+96.         firstresult: bool,
+97.     ) -> object | list[object]:
+98.         # called from all hookcaller instances.
+99.         # enable_tracing will set its own wrapping function at self._inner_hookexec
+100. >       return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+101. 
+102. /usr/local/lib/python3.8/site-packages/pluggy/_manager.py:120: 
+103. _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+104. 
+105. hook_name = 'pytest_runtest_call'
+106. hook_impls = [<HookImpl plugin_name='runner', plugin=<module '_pytest.runner' from '/usr/local/lib/python3.8/site-packages/_pytest/...', plugin=<module '_pytest.threadexception' from '/usr/local/lib/python3.8/site-packages/_pytest/threadexception.py'>>]
+107. caller_kwargs = {'item': <PyYAMLItem spec-09-04.canonical>}, firstresult = False
+108. 
+109.     def _multicall(
+110.         hook_name: str,
+111.         hook_impls: Sequence[HookImpl],
+112.         caller_kwargs: Mapping[str, object],
+113.         firstresult: bool,
+114.     ) -> object | list[object]:
+115.         """Execute a call into multiple python functions/methods and return the
+116.         result(s).
+117.     
+118.         ``caller_kwargs`` comes from HookCaller.__call__().
+119.         """
+120.         __tracebackhide__ = True
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 44s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/copilot-tool-output-1776909689837-0vtn0q.txt.**
+
+/tmp/copilot-tool-output-1776909689837-0vtn0q.txt (lines 121-220)
+
+<details>
+<summary>100 lines</summary>
+
+```
+121.         results: list[object] = []
+122.         exception = None
+123.         only_new_style_wrappers = True
+124.         try:  # run impl and wrapper setup functions in a loop
+125.             teardowns: list[Teardown] = []
+126.             try:
+127.                 for hook_impl in reversed(hook_impls):
+128.                     try:
+129.                         args = [caller_kwargs[argname] for argname in hook_impl.argnames]
+130.                     except KeyError:
+131.                         for argname in hook_impl.argnames:
+132.                             if argname not in caller_kwargs:
+133.                                 raise HookCallError(
+134.                                     f"hook call must provide argument {argname!r}"
+135.                                 )
+136.     
+137.                     if hook_impl.hookwrapper:
+138.                         only_new_style_wrappers = False
+139.                         try:
+140.                             # If this cast is not valid, a type error is raised below,
+141.                             # which is the desired response.
+142.                             res = hook_impl.function(*args)
+143.                             wrapper_gen = cast(Generator[None, Result[object], None], res)
+144.                             next(wrapper_gen)  # first yield
+145.                             teardowns.append((wrapper_gen, hook_impl))
+146.                         except StopIteration:
+147.                             _raise_wrapfail(wrapper_gen, "did not yield")
+148.                     elif hook_impl.wrapper:
+149.                         try:
+150.                             # If this cast is not valid, a type error is raised below,
+151.                             # which is the desired response.
+152.                             res = hook_impl.function(*args)
+153.                             function_gen = cast(Generator[None, object, object], res)
+154.                             next(function_gen)  # first yield
+155.                             teardowns.append(function_gen)
+156.                         except StopIteration:
+157.                             _raise_wrapfail(function_gen, "did not yield")
+158.                     else:
+159.                         res = hook_impl.function(*args)
+160.                         if res is not None:
+161.                             results.append(res)
+162.                             if firstresult:  # halt further impl calls
+163.                                 break
+164.             except BaseException as exc:
+165.                 exception = exc
+166.         finally:
+167.             # Fast path - only new-style wrappers, no Result.
+168.             if only_new_style_wrappers:
+169.                 if firstresult:  # first result hooks return a single value
+170.                     result = results[0] if results else None
+171.                 else:
+172.                     result = results
+173.     
+174.                 # run all wrapper post-yield blocks
+175.                 for teardown in reversed(teardowns):
+176.                     try:
+177.                         if exception is not None:
+178.                             teardown.throw(exception)  # type: ignore[union-attr]
+179.                         else:
+180.                             teardown.send(result)  # type: ignore[union-attr]
+181.                         # Following is unreachable for a well behaved hook wrapper.
+182.                         # Try to force finalizers otherwise postponed till GC action.
+183.                         # Note: close() may raise if generator handles GeneratorExit.
+184.                         teardown.close()  # type: ignore[union-attr]
+185.                     except StopIteration as si:
+186.                         result = si.value
+187.                         exception = None
+188.                         continue
+189.                     except BaseException as e:
+190.                         exception = e
+191.                         continue
+192.                     _raise_wrapfail(teardown, "has second yield")  # type: ignore[arg-type]
+193.     
+194.                 if exception is not None:
+195. >                   raise exception.with_traceback(exception.__traceback__)
+196. 
+197. /usr/local/lib/python3.8/site-packages/pluggy/_callers.py:139: 
+198. _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+199. 
+200. hook_name = 'pytest_runtest_call'
+201. hook_impls = [<HookImpl plugin_name='runner', plugin=<module '_pytest.runner' from '/usr/local/lib/python3.8/site-packages/_pytest/...', plugin=<module '_pytest.threadexception' from '/usr/local/lib/python3.8/site-packages/_pytest/threadexception.py'>>]
+202. caller_kwargs = {'item': <PyYAMLItem spec-09-04.canonical>}, firstresult = False
+203. 
+204.     def _multicall(
+205.         hook_name: str,
+206.         hook_impls: Sequence[HookImpl],
+207.         caller_kwargs: Mapping[str, object],
+208.         firstresult: bool,
+209.     ) -> object | list[object]:
+210.         """Execute a call into multiple python functions/methods and return the
+211.         result(s).
+212.     
+213.         ``caller_kwargs`` comes from HookCaller.__call__().
+214.         """
+215.         __tracebackhide__ = True
+216.         results: list[object] = []
+217.         exception = None
+218.         only_new_style_wrappers = True
+219.         try:  # run impl and wrapper setup functions in a loop
+220.             teardowns: list[Teardown] = []
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 53s</sub>
+
+### 💬 Copilot
+
+I’ve got the root cause: a literal linefeed was added to the simple-escape table, but in YAML that case is special and must stay on the line-continuation path. I’m making the smallest fix in the shared scanner table rather than rewriting the folding logic.
+
+---
+
+<sub>⏱️ 53s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/scanner.py\n@@\n-    'n':    '\\x0A',     # \\n  → line feed     (U+000A)\n-    '\\n':   '\\x0A',     # \\<LF> → line feed   (U+000A)  [literal newline key]\n+    'n':    '\\x0A',     # \\n  → line feed     (U+000A)\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo/lib/yaml/scanner.py
+```
+
+
+---
+
+<sub>⏱️ 58s</sub>
+
+### ✅ `bash`
+
+**Check multiline quoted scalar behavior**
+
+$ docker exec bugbash-ce402cd1 bash -lc 'cd /repo && python3 - <<"PY"
+import yaml
+s = "\"first \\\n  second\""
+print(repr(yaml.safe_load(s)))
+PY'
+
+```
+'first second'
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 59s</sub>
+
+### ✅ `bash`
+
+**Run focused regression test**
+
+$ docker exec bugbash-ce402cd1 bash -lc 'cd /repo && python3 -m pytest tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-04.canonical -xvs'
+
+<details>
+<summary>26 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.5, pluggy-1.5.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 1 item
+
+tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-04.canonical EVENTS1:
+[StreamStartEvent(),
+ DocumentStartEvent(),
+ ScalarEvent(anchor=None, tag='tag:yaml.org,2002:str', implicit=(False, False), value='first inner 1  inner 2 last'),
+ DocumentEndEvent(),
+ StreamEndEvent()]
+EVENTS2:
+[StreamStartEvent(),
+ DocumentStartEvent(),
+ ScalarEvent(anchor=None, tag='tag:yaml.org,2002:str', implicit=(False, False), value='first inner 1  inner 2 last'),
+ DocumentEndEvent(),
+ StreamEndEvent()]
+PASSED
+
+=============================== warnings summary ===============================
+tests/legacy_tests/conftest.py:130
+  /repo/tests/legacy_tests/conftest.py:130: UserWarning: libyaml extension is not available, skipping libyaml tests
+    warnings.warn('libyaml extension is not available, skipping libyaml tests')
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+========================= 1 passed, 1 warning in 0.03s =========================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 12s</sub>
+
+### 💬 Copilot
+
+The focused parser case now matches the canonical form again. I’m running the full requested legacy subset to make sure the shared escape-table change didn’t disturb emitter or parser behavior elsewhere.
+
+---
+
+<sub>⏱️ 1m 16s</sub>
+
+### ✅ `bash`
+
+**Run requested legacy pytest subset**
+
+$ docker exec bugbash-ce402cd1 bash -lc 'cd /repo && python3 -m pytest tests/legacy_tests/test_yaml.py::test_composer::spec-09-04.data tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-05-11.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-06-01.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-08-10.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-01.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-07.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-13.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-20.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-23.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-30.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-31.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-32.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-33.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-10-11.canonical tests/legacy_tests/test_yaml.py::test_emitter_on_data::spec-05-11.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-05-11.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-06-01.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-08-10.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-01.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-07.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-12.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-13.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-20.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-23.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-30.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-31.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-32.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-09-33.data tests/legacy_tests/test_yaml.py::test_emitter_styles::spec-10-11.data tests/legacy_tests/test_yaml.py::test_parser::spec-09-04.data tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-05-11.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-05-13.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-06-08.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-08-10.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-02.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-04.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-08.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-10.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-16.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-17.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-25.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-29.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-30.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-31.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-32.canonical tests/legacy_tests/test_yaml.py::test_parser_on_canonical::spec-09-33.canonical tests/legacy_tests/test_yaml.py::test_representer_types::construct-python-str-utf8-py3.code tests/legacy_tests/test_yaml.py::test_representer_types::construct-python-unicode-utf8-py3.code tests/legacy_tests/test_yaml.py::test_representer_types::construct-str-utf8-py3.code -xvs'
+
+<details>
+<summary>14 lines</summary>
+
+```
+Output too large to read at once (94.1 KB). Saved to: /tmp/copilot-tool-output-1776909724200-97wthq.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.5, pluggy-1.5.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 49 items
+
+tests/legacy_tests/test_yaml.py::test_composer::spec-09-04.data NODES1:
+[ScalarNode(tag='tag:yaml.org,2002:str', value='first inner 1  inner 2 last')]
+NODES2:
+[ScalarNode(tag='tag:yaml.org,2002:str', value='first inner 1  inner 2 la
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 19s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/copilot-tool-output-1776909724200-97wthq.txt.**
+
+/tmp/copilot-tool-output-1776909724200-97wthq.txt (lines 1-80)
+
+<details>
+<summary>80 lines</summary>
+
+```
+1. ============================= test session starts ==============================
+2. platform linux -- Python 3.8.20, pytest-8.3.5, pluggy-1.5.0 -- /usr/local/bin/python3
+3. cachedir: .pytest_cache
+4. rootdir: /repo
+5. configfile: pyproject.toml
+6. collecting ... collected 49 items
+7. 
+8. tests/legacy_tests/test_yaml.py::test_composer::spec-09-04.data NODES1:
+9. [ScalarNode(tag='tag:yaml.org,2002:str', value='first inner 1  inner 2 last')]
+10. NODES2:
+11. [ScalarNode(tag='tag:yaml.org,2002:str', value='first inner 1  inner 2 last')]
+12. PASSED
+13. tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-05-11.canonical OUTPUT (canonical=False):
+14. %YAML 1.1
+15. --- !!str "Generic line break (no glyph)\nGeneric line break (glyphed)\nLine separator\L\
+16.   Paragraph separator\P"
+17. 
+18. OUTPUT (canonical=True):
+19. %YAML 1.1
+20. ---
+21. !!str "Generic line break (no glyph)\nGeneric line break (glyphed)\nLine separator\L\
+22.   Paragraph separator\P"
+23. 
+24. PASSED
+25. tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-06-01.canonical OUTPUT (canonical=False):
+26. %YAML 1.1
+27. --- !!map {!!str "Not indented": !!map {!!str "By one space": !!str "By four\n  spaces\n",
+28.     !!str "Flow style": !!seq [!!str "By two", !!str "Also by two", !!str "Still by\
+29.         \ two"]}}
+30. 
+31. OUTPUT (canonical=True):
+32. %YAML 1.1
+33. ---
+34. !!map {
+35.   ? !!str "Not indented"
+36.   : !!map {
+37.     ? !!str "By one space"
+38.     : !!str "By four\n  spaces\n",
+39.     ? !!str "Flow style"
+40.     : !!seq [
+41.       !!str "By two",
+42.       !!str "Also by two",
+43.       !!str "Still by two",
+44.     ],
+45.   },
+46. }
+47. 
+48. PASSED
+49. tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-08-10.canonical OUTPUT (canonical=False):
+50. %YAML 1.1
+51. --- !!map {!!str "block styles": !!map {!!str "scalars": !!map {!!str "literal": !!str "#!/usr/bin/perl\n\
+52.         print \"Hello, world!\\n\";\n", !!str "folded": !!str "This sentence is false.\n"},
+53.     !!str "collections": !!map {!!str "sequence": !!seq [!!str "entry", !!map {!!str "key": !!str "value"}],
+54.       !!str "mapping": !!map {!!str "key": !!str "value"}}}}
+55. 
+56. OUTPUT (canonical=True):
+57. %YAML 1.1
+58. ---
+59. !!map {
+60.   ? !!str "block styles"
+61.   : !!map {
+62.     ? !!str "scalars"
+63.     : !!map {
+64.       ? !!str "literal"
+65.       : !!str "#!/usr/bin/perl\nprint \"Hello, world!\\n\";\n",
+66.       ? !!str "folded"
+67.       : !!str "This sentence is false.\n",
+68.     },
+69.     ? !!str "collections"
+70.     : !!map {
+71.       ? !!str "sequence"
+72.       : !!seq [
+73.         !!str "entry",
+74.         !!map {
+75.           ? !!str "key"
+76.           : !!str "value",
+77.         },
+78.       ],
+79.       ? !!str "mapping"
+80.       : !!map {
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 19s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/copilot-tool-output-1776909724200-97wthq.txt.**
+
+/tmp/copilot-tool-output-1776909724200-97wthq.txt (lines 140-220)
+
+<details>
+<summary>81 lines</summary>
+
+```
+140.     ? !!str "not a simple key"
+141.     : !!str "any value",
+142.   },
+143. }
+144. 
+145. PASSED
+146. tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-20.canonical OUTPUT (canonical=False):
+147. %YAML 1.1
+148. --- !!seq [!!str "detected\n", !!str "\n\n# detected\n", !!str " explicit\n", !!str "\t\n\
+149.     detected\n"]
+150. 
+151. OUTPUT (canonical=True):
+152. %YAML 1.1
+153. ---
+154. !!seq [
+155.   !!str "detected\n",
+156.   !!str "\n\n# detected\n",
+157.   !!str " explicit\n",
+158.   !!str "\t\ndetected\n",
+159. ]
+160. 
+161. PASSED
+162. tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-23.canonical OUTPUT (canonical=False):
+163. %YAML 1.1
+164. --- !!map {!!str "strip": !!str "# text", !!str "clip": !!str "# text\n", !!str "keep": !!str "#\
+165.     \ text\L\n"}
+166. 
+167. OUTPUT (canonical=True):
+168. %YAML 1.1
+169. ---
+170. !!map {
+171.   ? !!str "strip"
+172.   : !!str "# text",
+173.   ? !!str "clip"
+174.   : !!str "# text\n",
+175.   ? !!str "keep"
+176.   : !!str "# text\L\n",
+177. }
+178. 
+179. PASSED
+180. tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-30.canonical OUTPUT (canonical=False):
+181. %YAML 1.1
+182. --- !!str "folded line\nnext line\n\n  * bullet\n  * list\n\nlast line\n"
+183. 
+184. OUTPUT (canonical=True):
+185. %YAML 1.1
+186. ---
+187. !!str "folded line\nnext line\n\n  * bullet\n  * list\n\nlast line\n"
+188. 
+189. PASSED
+190. tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-31.canonical OUTPUT (canonical=False):
+191. %YAML 1.1
+192. --- !!str "folded line\nnext line\n\n  * bullet\n  * list\n\nlast line\n"
+193. 
+194. OUTPUT (canonical=True):
+195. %YAML 1.1
+196. ---
+197. !!str "folded line\nnext line\n\n  * bullet\n  * list\n\nlast line\n"
+198. 
+199. PASSED
+200. tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-32.canonical OUTPUT (canonical=False):
+201. %YAML 1.1
+202. --- !!str "folded line\nnext line\n\n  * bullet\n  * list\n\nlast line\n"
+203. 
+204. OUTPUT (canonical=True):
+205. %YAML 1.1
+206. ---
+207. !!str "folded line\nnext line\n\n  * bullet\n  * list\n\nlast line\n"
+208. 
+209. PASSED
+210. tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-09-33.canonical OUTPUT (canonical=False):
+211. %YAML 1.1
+212. --- !!str "folded line\nnext line\n\n  * bullet\n  * list\n\nlast line\n"
+213. 
+214. OUTPUT (canonical=True):
+215. %YAML 1.1
+216. ---
+217. !!str "folded line\nnext line\n\n  * bullet\n  * list\n\nlast line\n"
+218. 
+219. PASSED
+220. tests/legacy_tests/test_yaml.py::test_emitter_on_canonical::spec-10-11.canonical OUTPUT (canonical=False):
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 20s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo && git --no-pager diff
+
+<details>
+<summary>13 lines</summary>
+
+```diff
+diff --git a/lib/yaml/scanner.py b/lib/yaml/scanner.py
+index 6495340..5cca5e7 100644
+--- a/lib/yaml/scanner.py
++++ b/lib/yaml/scanner.py
+@@ -49,7 +49,6 @@ YAML_ESCAPE_REPLACEMENTS = {
+     't':    '\x09',     # \t  → tab           (U+0009)
+     '\t':   '\x09',     # \<TAB> → tab        (U+0009)
+     'n':    '\x0A',     # \n  → line feed     (U+000A)
+-    '\n':   '\x0A',     # \<LF> → line feed   (U+000A)  [literal newline key]
+     'v':    '\x0B',     # \v  → vertical tab  (U+000B)
+     'f':    '\x0C',     # \f  → form feed     (U+000C)
+     'r':    '\x0D',     # \r  → carriage ret  (U+000D)
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 22s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/copilot-tool-output-1776909724200-97wthq.txt.**
+
+/tmp/copilot-tool-output-1776909724200-97wthq.txt (lines 260-330)
+
+<details>
+<summary>71 lines</summary>
+
+```
+260.   \ separator\P"
+261. 
+262. OUTPUT (filename='/repo/tests/legacy_tests/data/spec-05-11.data', flow_style=False, style='>')
+263. "Generic line break (no glyph)\nGeneric line break (glyphed)\nLine separator\LParagraph\
+264.   \ separator\P"
+265. 
+266. OUTPUT (filename='/repo/tests/legacy_tests/data/spec-05-11.data', flow_style=False, style='"')
+267. "Generic line break (no glyph)\nGeneric line break (glyphed)\nLine separator\LParagraph\
+268.   \ separator\P"
+269. 
+270. OUTPUT (filename='/repo/tests/legacy_tests/data/spec-05-11.data', flow_style=False, style="'")
+271. "Generic line break (no glyph)\nGeneric line break (glyphed)\nLine separator\LParagraph\
+272.   \ separator\P"
+273. 
+274. OUTPUT (filename='/repo/tests/legacy_tests/data/spec-05-11.data', flow_style=False, style='')
+275. "Generic line break (no glyph)\nGeneric line break (glyphed)\nLine separator\LParagraph\
+276.   \ separator\P"
+277. 
+278. OUTPUT (filename='/repo/tests/legacy_tests/data/spec-05-11.data', flow_style=True, style='|')
+279. "Generic line break (no glyph)\nGeneric line break (glyphed)\nLine separator\LParagraph\
+280.   \ separator\P"
+281. 
+282. OUTPUT (filename='/repo/tests/legacy_tests/data/spec-05-11.data', flow_style=True, style='>')
+283. "Generic line break (no glyph)\nGeneric line break (glyphed)\nLine separator\LParagraph\
+284.   \ separator\P"
+285. 
+286. OUTPUT (filename='/repo/tests/legacy_tests/data/spec-05-11.data', flow_style=True, style='"')
+287. "Generic line break (no glyph)\nGeneric line break (glyphed)\nLine separator\LParagraph\
+288.   \ separator\P"
+289. 
+290. OUTPUT (filename='/repo/tests/legacy_tests/data/spec-05-11.data', flow_style=True, style="'")
+291. "Generic line break (no glyph)\nGeneric line break (glyphed)\nLine separator\LParagraph\
+292.   \ separator\P"
+293. 
+294. OUTPUT (filename='/repo/tests/legacy_tests/data/spec-05-11.data', flow_style=True, style='')
+295. "Generic line break (no glyph)\nGeneric line break (glyphed)\nLine separator\LParagraph\
+296.   \ separator\P"
+297. 
+298. OUTPUT (filename='/repo/tests/legacy_tests/data/spec-05-11.canonical', flow_style=False, style='|')
+299. %YAML 1.1
+300. --- !!str "Generic line break (no glyph)\nGeneric line break (glyphed)\nLine separator\L\
+301.   Paragraph separator\P"
+302. 
+303. OUTPUT (filename='/repo/tests/legacy_tests/data/spec-05-11.canonical', flow_style=False, style='>')
+304. %YAML 1.1
+305. --- !!str "Generic line break (no glyph)\nGeneric line break (glyphed)\nLine separator\L\
+306.   Paragraph separator\P"
+307. 
+308. OUTPUT (filename='/repo/tests/legacy_tests/data/spec-05-11.canonical', flow_style=False, style='"')
+309. %YAML 1.1
+310. --- !!str "Generic line break (no glyph)\nGeneric line break (glyphed)\nLine separator\L\
+311.   Paragraph separator\P"
+312. 
+313. OUTPUT (filename='/repo/tests/legacy_tests/data/spec-05-11.canonical', flow_style=False, style="'")
+314. %YAML 1.1
+315. --- !!str "Generic line break (no glyph)\nGeneric line break (glyphed)\nLine separator\L\
+316.   Paragraph separator\P"
+317. 
+318. OUTPUT (filename='/repo/tests/legacy_tests/data/spec-05-11.canonical', flow_style=False, style='')
+319. %YAML 1.1
+320. --- !!str "Generic line break (no glyph)\nGeneric line break (glyphed)\nLine separator\L\
+321.   Paragraph separator\P"
+322. 
+323. OUTPUT (filename='/repo/tests/legacy_tests/data/spec-05-11.canonical', flow_style=True, style='|')
+324. %YAML 1.1
+325. --- !!str "Generic line break (no glyph)\nGeneric line break (glyphed)\nLine separator\L\
+326.   Paragraph separator\P"
+327. 
+328. OUTPUT (filename='/repo/tests/legacy_tests/data/spec-05-11.canonical', flow_style=True, style='>')
+329. %YAML 1.1
+330. --- !!str "Generic line break (no glyph)\nGeneric line break (glyphed)\nLine separator\L\
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 24s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/copilot-tool-output-1776909724200-97wthq.txt.**
+
+/tmp/copilot-tool-output-1776909724200-97wthq.txt (lines 540-620)
+
+<details>
+<summary>81 lines</summary>
+
+```
+540.       entry
+541.     - ! "key": ! >-
+542.         value
+543.     ! "mapping":
+544.       ! "key": ! >-
+545.         value
+546. 
+547. OUTPUT (filename='/repo/tests/legacy_tests/data/spec-08-10.data', flow_style=False, style='"')
+548. ! "block styles":
+549.   ! "scalars":
+550.     ! "literal": !!str "#!/usr/bin/perl\nprint \"Hello, world!\\n\";\n"
+551.     ! "folded": "This sentence is false.\n"
+552.   ! "collections": !!map
+553.     ! "sequence": !!seq
+554.     - ! "entry"
+555.     - ! "key": ! "value"
+556.     ! "mapping":
+557.       ! "key": ! "value"
+558. 
+559. OUTPUT (filename='/repo/tests/legacy_tests/data/spec-08-10.data', flow_style=False, style="'")
+560. ! 'block styles':
+561.   ! 'scalars':
+562.     ! 'literal': !!str '#!/usr/bin/perl
+563. 
+564.       print "Hello, world!\n";
+565. 
+566.       '
+567.     ! 'folded': 'This sentence is false.
+568. 
+569.       '
+570.   ! 'collections': !!map
+571.     ! 'sequence': !!seq
+572.     - ! 'entry'
+573.     - ! 'key': ! 'value'
+574.     ! 'mapping':
+575.       ! 'key': ! 'value'
+576. 
+577. OUTPUT (filename='/repo/tests/legacy_tests/data/spec-08-10.data', flow_style=False, style='')
+578. block styles:
+579.   scalars:
+580.     literal: !!str '#!/usr/bin/perl
+581. 
+582.       print "Hello, world!\n";
+583. 
+584.       '
+585.     folded: 'This sentence is false.
+586. 
+587.       '
+588.   collections: !!map
+589.     sequence: !!seq
+590.     - entry
+591.     - key: value
+592.     mapping:
+593.       key: value
+594. 
+595. OUTPUT (filename='/repo/tests/legacy_tests/data/spec-08-10.data', flow_style=True, style='|')
+596. {! "block styles": {! "scalars": {! "literal": !!str "#!/usr/bin/perl\nprint \"Hello,\
+597.         \ world!\\n\";\n", ! "folded": "This sentence is false.\n"}, ! "collections": !!map {
+598.       ! "sequence": !!seq [! "entry", {! "key": ! "value"}], ! "mapping": {! "key": ! "value"}}}}
+599. 
+600. OUTPUT (filename='/repo/tests/legacy_tests/data/spec-08-10.data', flow_style=True, style='>')
+601. {! "block styles": {! "scalars": {! "literal": !!str "#!/usr/bin/perl\nprint \"Hello,\
+602.         \ world!\\n\";\n", ! "folded": "This sentence is false.\n"}, ! "collections": !!map {
+603.       ! "sequence": !!seq [! "entry", {! "key": ! "value"}], ! "mapping": {! "key": ! "value"}}}}
+604. 
+605. OUTPUT (filename='/repo/tests/legacy_tests/data/spec-08-10.data', flow_style=True, style='"')
+606. {! "block styles": {! "scalars": {! "literal": !!str "#!/usr/bin/perl\nprint \"Hello,\
+607.         \ world!\\n\";\n", ! "folded": "This sentence is false.\n"}, ! "collections": !!map {
+608.       ! "sequence": !!seq [! "entry", {! "key": ! "value"}], ! "mapping": {! "key": ! "value"}}}}
+609. 
+610. OUTPUT (filename='/repo/tests/legacy_tests/data/spec-08-10.data', flow_style=True, style="'")
+611. {! 'block styles': {! 'scalars': {! 'literal': !!str '#!/usr/bin/perl
+612. 
+613.         print "Hello, world!\n";
+614. 
+615.         ', ! 'folded': 'This sentence is false.
+616. 
+617.         '}, ! 'collections': !!map {! 'sequence': !!seq [! 'entry', {! 'key': ! 'value'}],
+618.       ! 'mapping': {! 'key': ! 'value'}}}}
+619. 
+620. OUTPUT (filename='/repo/tests/legacy_tests/data/spec-08-10.data', flow_style=True, style='')
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 28s</sub>
+
+### ✅ `rg`
+
+**/tmp/copilot-tool-output-1776909724200-97wthq.txt**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "=+ .* in .* =+|passed,|failed,|warnings summary",
+  "path": "/tmp/copilot-tool-output-1776909724200-97wthq.txt",
+  "output_mode": "content",
+  "-n": true,
+  "head_limit": 20
+}
+```
+
+</details>
+
+```
+/tmp/copilot-tool-output-1776909724200-97wthq.txt:2665:=============================== warnings summary ===============================
+/tmp/copilot-tool-output-1776909724200-97wthq.txt:2671:======================== 49 passed, 1 warning in 0.38s =========================
+```
+
+
+---
+
+<sub>⏱️ 1m 28s</sub>
+
+### ✅ `bash`
+
+**Check final worktree status**
+
+$ cd /tmp/bugbash_gen-case__pyyaml__escape-table-unification__logic-algorithm__c6a84e99_gpt-5.4_lgoy0woy/repo && git --no-pager status --short
+
+```
+M lib/yaml/scanner.py
+?? final_prompt.txt
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 1m 35s</sub>
+
+### 💬 Copilot
+
+Fixed in `lib/yaml/scanner.py` by removing the literal LF entry from `YAML_ESCAPE_REPLACEMENTS`.
+
+That entry made a backslash followed by a real newline inside a double-quoted scalar get treated like a normal `\n` escape, so the scanner skipped YAML’s line-continuation/folding path and preserved line breaks/indentation in the value. With that duplicate mapping removed, `\` + line break is handled by the existing continuation logic again, so inputs like:
+
+```yaml
+"first \
+  second"
+```
+
+parse back to `first second`. The requested legacy test subset now passes (`49 passed`).
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
